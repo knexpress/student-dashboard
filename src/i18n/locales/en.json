@@ -1,0 +1,192 @@
+{
+  "app": {
+    "name": "SMES Academic Intelligence",
+    "tagline": "Sponsorship & academic oversight desk"
+  },
+  "nav": {
+    "dashboard": "Executive dashboard",
+    "students": "Student profiles",
+    "academic": "Academic tracking",
+    "classification": "AI classification",
+    "interventions": "Interventions & follow-ups",
+    "reports": "Reports & PDF",
+    "roles": "Roles & access",
+    "settings": "System settings",
+    "analytics": "Analytics & insights"
+  },
+  "auth": {
+    "welcome": "Sign in securely",
+    "subtitle": "Next-generation oversight for scholarships and learner success.",
+    "email": "Work email",
+    "password": "Password",
+    "remember": "Remember this device",
+    "signIn": "Enter workspace",
+    "success": "Session secured",
+    "language": "Language",
+    "biometricHint": "Device attestation simulated — hardware-bound session ready.",
+    "secureIndicators": ["TLS 1.3", "Zero secrets in UI", "Session rotation"]
+  },
+  "dashboard": {
+    "title": "Operations intelligence",
+    "subtitle": "Real-time stewardship across institutions, GPA trajectories, and intervention load.",
+    "totalStudents": "Total students",
+    "excellent": "Excellent cohort",
+    "developing": "Developing",
+    "atRisk": "At risk",
+    "gpaTrend": "GPA trend",
+    "interventionsActive": "Active interventions",
+    "followUps": "Upcoming follow-ups",
+    "institutions": "Institution distribution",
+    "scholarships": "Scholarship programs",
+    "heatmap": "Academic stress heatmap",
+    "forecast": "AI pulse — term outlook",
+    "insightLead": "Model confidence",
+    "recommend": "Recommendation"
+  },
+  "students": {
+    "listTitle": "Student roster",
+    "listSubtitle": "Search, filter, and open dossiers — add new sponsorship cases in one guided flow.",
+    "addStudent": "Add student",
+    "addSubtitle": "Captured fields sync to dossier lanes and oversight tooling.",
+    "searchPlaceholder": "Search by name, email, campus, program…",
+    "count": "{{count}} student",
+    "count_plural": "{{count}} students",
+    "emptyTitle": "No students match",
+    "emptyHint": "Clear search or onboard your first learner.",
+    "openProfile": "Open dossier",
+    "backToList": "All students",
+    "saveStudent": "Create dossier",
+    "addedTitle": "Student added",
+    "addedBody": "{{name}} is now in the roster.",
+    "fieldName": "Full name",
+    "fieldCampus": "Campus / city",
+    "fieldStatus": "Classification",
+    "hintGpaScale": "Rolling 4.0 scale",
+    "hintHours": "Registrar sync",
+    "sectionHint": "Tap to expand · registry-backed",
+    "sponsorNote": "Sponsorship program · verified channel",
+    "gpaLine": "Cumulative GPA {{value}}",
+    "historyBlurb": "Transcript milestones import nightly from SIS bridge.",
+    "milestone1": "Scholarship gate · approved",
+    "milestone2": "Supervisor handshake · SLA 24h",
+    "milestone3": "Semester midpoint · KPI green",
+    "milestoneMeta": "Week {{n}} · automated trace",
+    "statusShort": {
+      "excellent": "excellence track",
+      "developing": "growth track",
+      "at_risk": "watchlist"
+    }
+  },
+  "student": {
+    "title": "Student dossier",
+    "personal": "Personal",
+    "sponsor": "Sponsorship",
+    "school": "Institution",
+    "degree": "Degree track",
+    "period": "Study period",
+    "contact": "Contact",
+    "history": "Academic history",
+    "status": "Status",
+    "gpa": "Cumulative GPA",
+    "timeline": "Milestones timeline",
+    "tags": "Smart tags",
+    "summary": "Academic synopsis"
+  },
+  "academic": {
+    "title": "Academic telemetry",
+    "subtitle": "Semester granularity with comparative intelligence.",
+    "gpaSem": "GPA per semester",
+    "completed": "Completed hours",
+    "remaining": "Remaining hours",
+    "courses": "Course performance",
+    "filterSem": "Filter semester",
+    "insightAi": "AI narrative"
+  },
+  "classification": {
+    "title": "Intelligent segmentation",
+    "subtitle": "Continuous evaluation with explainable thresholds.",
+    "excellent": "Excellent",
+    "developing": "Developing",
+    "risk": "At risk",
+    "engine": "Decision engine health",
+    "meter": "Composite risk dial",
+    "probability": "Success probability curves",
+    "recommendEngine": "Intervention playbook"
+  },
+  "intervention": {
+    "title": "Field notes & care plans",
+    "subtitle": "Chronological oversight with actionable commitments.",
+    "notes": "Supervisor narrative",
+    "plans": "Intervention ladders",
+    "meetings": "Meetings",
+    "tracker": "Action tracker",
+    "reminders": "Smart reminders"
+  },
+  "reports": {
+    "title": "Executive reporting",
+    "subtitle": "Template-driven PDFs aligned for governance reviews.",
+    "builder": "Report builder",
+    "preview": "Live preview",
+    "export": "Export queue",
+    "templates": "Template library",
+    "filters": "Audience filters",
+    "progress": "Render progress"
+  },
+  "roles": {
+    "title": "Governance matrix",
+    "subtitle": "Zero-trust role boundaries with audited motion.",
+    "administrator": "Administrator",
+    "supervisor": "Academic Supervisor",
+    "monitor": "Academic Monitor",
+    "audit": "Security audit ribbon",
+    "activity": "Activity timeline"
+  },
+  "settings": {
+    "title": "System console",
+    "subtitle": "Reliability surfaces and localized experience.",
+    "language": "Display language",
+    "theme": "Visual density",
+    "notifications": "Notification router",
+    "backup": "Backup cadence",
+    "database": "Data plane",
+    "security": "Hardening"
+  },
+  "analytics": {
+    "title": "Institutional forecasting",
+    "subtitle": "Comparisons, hotspots, projections — investor grade.",
+    "yearGpa": "Year-over-year GPA",
+    "riskDist": "Risk distribution",
+    "scholar": "Scholarship throughput",
+    "compare": "Institution comparison",
+    "predict": "Success predictions",
+    "geo": "Geographic dispersion"
+  },
+  "empty": {
+    "title": "Guided onboarding",
+    "subtitle": "We surface workflows as you ingest students.",
+    "cta": "Start guided tour",
+    "hintAi": "AI copilot cues appear contextually beside heavy tables.",
+    "dismiss": "Later"
+  },
+  "notify": {
+    "risk": "{{name}} breached alert threshold.",
+    "meeting": "Follow-up tomorrow · {{time}}.",
+    "success": "{{name}} moved to Excellent tier.",
+    "system": "Nightly aggregates synchronized."
+  },
+  "common": {
+    "search": "Search students, supervisors, campuses…",
+    "live": "Live",
+    "viewAll": "View all",
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "export": "Export",
+    "print": "Print",
+    "back": "Back",
+    "next": "Next",
+    "close": "Close",
+    "signOut": "Sign out",
+    "alertsCenter": "Alert center",
+    "biometricPulse": "Biometric-ready session"
+  }
+}
