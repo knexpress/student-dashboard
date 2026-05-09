@@ -43,7 +43,7 @@ export function OnboardingOverlay({
           <motion.button
             type="button"
             aria-label={t('empty.dismiss')}
-            className="fixed inset-0 z-[90] bg-[rgb(5_8_18_/_60%)] backdrop-blur-md"
+            className="fixed inset-0 z-[90] bg-[color:var(--overlay-scrim-strong)] backdrop-blur-md"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -61,7 +61,7 @@ export function OnboardingOverlay({
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: '22%', opacity: 0 }}
               transition={{ type: 'spring', stiffness: 260, damping: 32 }}
-              className="pointer-events-auto w-full max-w-xl rounded-[28px] border border-[rgb(148_163_184_/_16%)] bg-[rgb(11_16_32_/_25%)] p-[1px] shadow-float backdrop-blur-xl"
+              className="pointer-events-auto w-full max-w-xl rounded-[28px] border border-[color:var(--border-strong)] bg-[var(--bg-overlay-pill)] p-[1px] shadow-float backdrop-blur-xl"
             >
               <div className={`relative overflow-hidden rounded-[26px] bg-gradient-to-br ${current.accent}`}>
                 <motion.div
@@ -77,7 +77,7 @@ export function OnboardingOverlay({
                       <p className="text-sm text-muted">{current.body}</p>
                     </div>
                     <motion.div
-                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[rgb(148_163_184_/_18%)] bg-[rgb(11_16_32_/_70%)] text-electric"
+                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[color:var(--border-accent)] bg-[var(--bg-card-solid)] text-electric"
                       animate={{ rotate: [-3, 3, -2, 3] }}
                       transition={{ repeat: Infinity, duration: 6 }}
                     >
@@ -91,7 +91,7 @@ export function OnboardingOverlay({
                         key={idx}
                         type="button"
                         onClick={() => setStep(idx)}
-                        className={`h-2 flex-1 rounded-full transition ${idx === step ? 'bg-gradient-to-r from-electric to-cyan-accent shadow-[0_0_26px_rgb(79_140_255_/_45%)]' : 'bg-[rgb(148_163_184_/_22%)]'}`}
+                        className={`h-2 flex-1 rounded-full transition ${idx === step ? 'bg-gradient-to-r from-electric to-cyan-accent shadow-[0_0_26px_rgb(79_140_255_/_45%)]' : 'bg-[color:var(--skeleton-line)]'}`}
                         aria-label={`Step ${idx + 1}`}
                       />
                     ))}
@@ -115,7 +115,7 @@ export function OnboardingOverlay({
                     <button
                       type="button"
                       onClick={() => setStep((s) => (s + 1) % STEPS.length)}
-                      className="rounded-2xl border border-[rgb(148_163_184_/_18%)] px-5 py-3 text-xs font-semibold text-muted hover:border-electric/35 hover:text-soft-white"
+                      className="rounded-2xl border border-[color:var(--border-accent)] px-5 py-3 text-xs font-semibold text-muted hover:border-electric/35 hover:text-soft-white"
                     >
                       {t('common.next')}
                     </button>

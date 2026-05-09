@@ -49,7 +49,7 @@ export function StudentProfilePage() {
       <div className="flex flex-wrap items-center gap-3">
         <Link
           to="/students"
-          className="inline-flex items-center gap-2 rounded-xl border border-[rgb(148_163_184_/_16%)] px-3 py-2 text-xs font-semibold text-muted transition hover:border-electric/35 hover:text-soft-white"
+          className="inline-flex items-center gap-2 rounded-xl border border-[color:var(--border-strong)] px-3 py-2 text-xs font-semibold text-muted transition hover:border-electric/35 hover:text-soft-white"
         >
           <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
           {t('students.backToList')}
@@ -121,7 +121,7 @@ export function StudentProfilePage() {
                 <motion.div
                   key={card.label}
                   whileHover={{ y: -3 }}
-                  className="rounded-2xl border border-[rgb(148_163_184_/_14%)] bg-[rgb(11_16_32_/_72%)] px-4 py-3"
+                  className="rounded-2xl border border-[color:var(--border-default)] bg-[var(--bg-card)] px-4 py-3"
                 >
                   <p className="text-xs uppercase tracking-[0.16em] text-muted">{card.label}</p>
                   <motion.p
@@ -153,7 +153,7 @@ export function StudentProfilePage() {
               <GlassCard>
                 <div className="flex items-center justify-between p-4">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[rgb(148_163_184_/_16%)] bg-[rgb(18_26_47_/_72%)]">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[color:var(--border-strong)] bg-[var(--bg-elevated)]">
                       {key === 'personal' ? (
                         <Shield className="h-5 w-5 text-electric" />
                       ) : key === 'history' ? (
@@ -179,7 +179,7 @@ export function StudentProfilePage() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      className="border-t border-[rgb(148_163_184_/_10%)]"
+                      className="border-t border-[color:var(--border-muted)]"
                     >
                       <div className="grid gap-3 p-5 text-sm text-muted md:grid-cols-2">
                         {renderSectionFields(key, student, t)}

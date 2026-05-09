@@ -85,7 +85,7 @@ export function ToastStack({ dir }: { dir: 'ltr' | 'rtl' }) {
                   <motion.div
                     animate={{ rotate: [0, 4, -3, 0] }}
                     transition={{ repeat: Infinity, duration: 6 }}
-                    className={`mt-0.5 rounded-xl border border-[rgb(148_163_184_/_20%)] bg-[rgb(11_16_32_/_80%)] p-2 shadow-inner`}
+                    className={`mt-0.5 rounded-xl border border-[color:var(--border-hover)] bg-[var(--bg-icon-wrap)] p-2 shadow-inner`}
                   >
                     <Icon className={`h-4 w-4 ${palette.fg}`} aria-hidden />
                   </motion.div>
@@ -101,7 +101,7 @@ export function ToastStack({ dir }: { dir: 'ltr' | 'rtl' }) {
                   <button
                     type="button"
                     onClick={() => dismissToast(toast.id)}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[rgb(148_163_184_/_16%)] text-muted transition-colors hover:bg-[rgb(18_26_47_/_80%)] hover:text-soft-white"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[color:var(--border-strong)] text-muted transition-colors hover:bg-[var(--bg-track)] hover:text-soft-white"
                     aria-label="Dismiss notification"
                   >
                     <X className="h-4 w-4" />

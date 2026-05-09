@@ -11,6 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
+import { chartTooltipStyle } from '../../components/charts/chartTooltip'
 import { GlassCard } from '../../components/ui/GlassCard'
 import { MotionSection } from '../../components/ui/MotionSection'
 
@@ -47,7 +48,7 @@ export function AcademicTrackingPage() {
       </MotionSection>
 
       <div className="flex flex-wrap items-center gap-3">
-        <div className="flex items-center gap-2 rounded-2xl border border-[rgb(148_163_184_/_16%)] bg-[rgb(18_26_47_/_70%)] px-3 py-2 text-xs text-muted">
+        <div className="flex items-center gap-2 rounded-2xl border border-[color:var(--border-strong)] bg-[var(--bg-input-alt)] px-3 py-2 text-xs text-muted">
           <Filter className="h-4 w-4 text-electric" />
           {t('academic.filterSem')}
         </div>
@@ -61,7 +62,7 @@ export function AcademicTrackingPage() {
               className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${
                 sem === key ?
                   'border-electric/50 bg-electric/15 text-soft-white shadow-[0_12px_40px_rgba(79,140,255,.25)]'
-                : 'border-[rgb(148_163_184_/_16%)] text-muted hover:border-electric/30'
+                : 'border-[color:var(--border-strong)] text-muted hover:border-electric/30'
               }`}
             >
               {key}
@@ -89,17 +90,10 @@ export function AcademicTrackingPage() {
                       <stop offset="100%" stopColor="#121A2F" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid stroke="rgba(148,163,184,.12)" vertical={false} />
-                  <XAxis dataKey="label" stroke="#94A3B8" tickLine={false} axisLine={false} />
-                  <YAxis domain={[3, 3.75]} stroke="#94A3B8" tickLine={false} axisLine={false} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: 'rgba(18,26,47,.95)',
-                      border: '1px solid rgba(148,163,184,.15)',
-                      borderRadius: 12,
-                      color: '#F8FAFC',
-                    }}
-                  />
+                  <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
+                  <XAxis dataKey="label" stroke="var(--color-muted)" tickLine={false} axisLine={false} />
+                  <YAxis domain={[3, 3.75]} stroke="var(--color-muted)" tickLine={false} axisLine={false} />
+                  <Tooltip contentStyle={chartTooltipStyle} />
                   <Area
                     type="monotone"
                     dataKey="gpa"
@@ -127,7 +121,7 @@ export function AcademicTrackingPage() {
         </GlassCard>
 
         <GlassCard className="lg:col-span-3">
-          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[rgb(148_163_184_/_10%)] p-6">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[color:var(--border-muted)] p-6">
             <div>
               <p className="text-xs uppercase tracking-[0.18em] text-muted">{t('academic.courses')}</p>
               <p className="font-display text-lg font-semibold">Course breakdown</p>
@@ -150,7 +144,7 @@ export function AcademicTrackingPage() {
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.05 }}
-                className="rounded-2xl border border-[rgb(148_163_184_/_12%)] bg-[rgb(11_16_32_/_70%)] px-4 py-3 hover:border-electric/35 hover:shadow-[0_14px_50px_rgb(79_140_255_/_12%)]"
+                className="rounded-2xl border border-[color:var(--border-soft)] bg-[var(--bg-card-solid)] px-4 py-3 hover:border-electric/35 hover:shadow-[0_14px_50px_rgb(79_140_255_/_12%)]"
               >
                 <div className="flex items-center justify-between">
                   <p className="font-semibold text-soft-white">{row.course}</p>

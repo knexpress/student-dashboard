@@ -41,10 +41,10 @@ export function InterventionPage() {
                   transition={{ delay: idx * 0.08 }}
                   className="relative flex gap-4"
                 >
-                  <span className="mt-1 inline-flex h-4 w-4 items-center justify-center rounded-full border border-[rgb(148_163_184_/_18%)] bg-[rgb(11_16_32_/_80%)]">
+                  <span className="mt-1 inline-flex h-4 w-4 items-center justify-center rounded-full border border-[color:var(--border-accent)] bg-[var(--bg-icon-wrap)]">
                     <motion.span className={`h-2 w-2 rounded-full ${item.severity === 'success' ? 'bg-emerald shadow-[0_0_22px_rgb(24_195_126_/_60%)]' : item.severity === 'warning' ? 'bg-amber' : 'bg-electric'}`} layout />
                   </span>
-                  <div className="flex-1 rounded-2xl border border-[rgb(148_163_184_/_12%)] bg-[rgb(18_26_47_/_55%)] p-4">
+                  <div className="flex-1 rounded-2xl border border-[color:var(--border-soft)] bg-[var(--bg-row-soft)] p-4">
                     <p className="font-semibold text-soft-white">{item.title}</p>
                     <p className="mt-2 text-sm text-muted">{item.body}</p>
                   </div>
@@ -71,7 +71,7 @@ export function InterventionPage() {
             <div className="space-y-3 p-5">
               <p className="text-xs uppercase tracking-[0.18em] text-muted">{t('intervention.tracker')}</p>
               {['Schedule lab walkthrough', 'Confirm transcript upload', 'Share PDF brief'].map((task, i) => (
-                <motion.label key={task} className="flex cursor-pointer items-center gap-3 rounded-xl border border-[rgb(148_163_184_/_12%)] bg-[rgb(11_16_32_/_70%)] px-3 py-2 text-sm hover:border-emerald/30" whileHover={{ x: i % 2 ? 4 : -4 }}>
+                <motion.label key={task} className="flex cursor-pointer items-center gap-3 rounded-xl border border-[color:var(--border-soft)] bg-[var(--bg-card-solid)] px-3 py-2 text-sm hover:border-emerald/30" whileHover={{ x: i % 2 ? 4 : -4 }}>
                   <input type="checkbox" className="peer sr-only" defaultChecked={i === 2} />
                   <CheckCircle2 className={`h-4 w-4 ${i === 2 ? 'text-emerald' : 'text-muted'} peer-checked:text-emerald`} />
                   <span>{task}</span>
@@ -79,13 +79,13 @@ export function InterventionPage() {
               ))}
             </div>
           </GlassCard>
-          <motion.div layout className="glass-panel sticky top-28 rounded-2xl border border-[rgb(148_163_184_/_18%)] p-4 shadow-float">
+          <motion.div layout className="glass-panel sticky top-28 rounded-2xl border border-[color:var(--border-accent)] p-4 shadow-float">
             <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-soft-white">
               <MessageSquare className="h-4 w-4 text-electric" />
               Floating notes
             </div>
             <textarea
-              className="h-36 w-full resize-none rounded-xl border border-[rgb(148_163_184_/_14%)] bg-[rgb(11_16_32_/_70%)] px-3 py-2 text-sm text-soft-white outline-none focus:border-electric/40"
+              className="h-36 w-full resize-none rounded-xl border border-[color:var(--border-default)] bg-[var(--bg-card-solid)] px-3 py-2 text-sm text-soft-white outline-none focus:border-electric/40"
               placeholder="Capture supervisor thoughts…"
               value={note}
               onChange={(e) => setNote(e.target.value)}
@@ -94,7 +94,7 @@ export function InterventionPage() {
         </div>
 
         <GlassCard className="lg:col-span-2">
-          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[rgb(148_163_184_/_10%)] p-6">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[color:var(--border-muted)] p-6">
             <div>
               <p className="text-xs uppercase tracking-[0.18em] text-muted">{t('intervention.meetings')}</p>
               <p className="font-display text-lg font-semibold">Conversation cards</p>
@@ -105,7 +105,7 @@ export function InterventionPage() {
           </div>
           <div className="grid gap-4 p-6 md:grid-cols-2">
             {[1, 2].map((i) => (
-              <motion.div key={i} whileHover={{ y: -4 }} className="rounded-2xl border border-[rgb(148_163_184_/_12%)] bg-[rgb(18_26_47_/_55%)] p-4">
+              <motion.div key={i} whileHover={{ y: -4 }} className="rounded-2xl border border-[color:var(--border-soft)] bg-[var(--bg-row-soft)] p-4">
                 <p className="text-sm font-semibold text-soft-white">Meeting #{i}</p>
                 <p className="text-xs text-muted">Supervisor narrative · SLA met</p>
                 <div className="mt-4 h-[1px] w-full bg-gradient-to-r from-electric via-cyan-accent to-transparent" />

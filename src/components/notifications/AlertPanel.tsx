@@ -26,7 +26,7 @@ export function AlertPanel({
           <motion.button
             type="button"
             aria-label="Close alerts"
-            className="fixed inset-0 z-[70] bg-[rgb(5_8_18_/_55%)] backdrop-blur-sm"
+            className="fixed inset-0 z-[70] bg-[color:var(--overlay-scrim-soft)] backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -37,9 +37,9 @@ export function AlertPanel({
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: 420, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 260, damping: 32 }}
-            className="fixed top-0 end-0 z-[75] flex h-full w-[min(420px,100%)] flex-col border-s border-[rgb(148_163_184_/_16%)] bg-[rgb(11_16_32_/_92%)] shadow-float backdrop-blur-2xl"
+            className="fixed top-0 end-0 z-[75] flex h-full w-[min(420px,100%)] flex-col border-s border-[color:var(--border-strong)] bg-[var(--bg-alert-panel)] shadow-float backdrop-blur-2xl"
           >
-            <div className="flex items-start justify-between border-b border-[rgb(148_163_184_/_12%)] px-6 py-5">
+            <div className="flex items-start justify-between border-b border-[color:var(--border-soft)] px-6 py-5">
               <div className="space-y-2">
                 <p className="text-xs uppercase tracking-[0.26em] text-muted">
                   {t('common.alertsCenter')}
@@ -54,7 +54,7 @@ export function AlertPanel({
               </div>
               <button
                 type="button"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[rgb(148_163_184_/_16%)] text-muted hover:bg-[rgb(18_26_47_/_80%)]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[color:var(--border-strong)] text-muted hover:bg-[var(--bg-track)]"
                 onClick={onClose}
                 aria-label={t('common.close')}
               >
@@ -68,13 +68,13 @@ export function AlertPanel({
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: idx * 0.06 }}
-                  className="glass-panel relative overflow-hidden rounded-2xl border border-[rgb(148_163_184_/_14%)] p-4"
+                  className="glass-panel relative overflow-hidden rounded-2xl border border-[color:var(--border-default)] p-4"
                 >
                   <div className="flex gap-3">
                     <motion.div
                       animate={{ rotate: [0, 8, -6, 0] }}
                       transition={{ repeat: Infinity, duration: 7 + idx }}
-                      className="rounded-xl border border-[rgb(148_163_184_/_15%)] bg-[rgb(11_16_32_/_80%)] p-2 text-electric shadow-inner"
+                      className="rounded-xl border border-[color:var(--border-soft)] bg-[var(--bg-icon-wrap)] p-2 text-electric shadow-inner"
                     >
                       {item.severity === 'warning' ? (
                         <AlarmClock className="h-4 w-4" />

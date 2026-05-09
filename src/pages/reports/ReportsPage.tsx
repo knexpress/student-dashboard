@@ -40,7 +40,7 @@ export function ReportsPage() {
             <Share className="me-2 inline h-4 w-4" />
             {t('common.export')}
           </motion.button>
-          <motion.button whileHover={{ y: -1 }} type="button" className="rounded-xl border border-[rgb(148_163_184_/_16%)] px-4 py-2 text-xs font-semibold text-muted">
+          <motion.button whileHover={{ y: -1 }} type="button" className="rounded-xl border border-[color:var(--border-strong)] px-4 py-2 text-xs font-semibold text-muted">
             <Printer className="me-2 inline h-4 w-4" />
             {t('common.print')}
           </motion.button>
@@ -49,7 +49,7 @@ export function ReportsPage() {
 
       <div className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
         <GlassCard glow>
-          <div className="border-b border-[rgb(148_163_184_/_10%)] px-6 py-5">
+          <div className="border-b border-[color:var(--border-muted)] px-6 py-5">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs uppercase tracking-[0.18em] text-muted">{t('reports.builder')}</p>
@@ -60,7 +60,7 @@ export function ReportsPage() {
             <Reorder.Group axis="y" values={sections} onReorder={setSections} className="mt-4 space-y-3">
               {sections.map((sec) => (
                 <Reorder.Item key={sec} value={sec} dragElastic={0.08} whileDrag={{ scale: 1.02 }}>
-                  <div className="flex cursor-grab items-center gap-3 rounded-2xl border border-[rgb(148_163_184_/_14%)] bg-[rgb(18_26_47_/_60%)] px-4 py-3 active:cursor-grabbing">
+                  <div className="flex cursor-grab items-center gap-3 rounded-2xl border border-[color:var(--border-default)] bg-[var(--bg-row)] px-4 py-3 active:cursor-grabbing">
                     <GripVertical className="h-5 w-5 text-muted" />
                     <FileText className="h-4 w-4 text-electric" />
                     <span className="text-sm">{sec}</span>
@@ -72,7 +72,7 @@ export function ReportsPage() {
           <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-5">
             <div>
               <p className="text-xs uppercase tracking-[0.18em] text-muted">{t('reports.progress')}</p>
-              <div className="mt-3 h-2 w-64 overflow-hidden rounded-full bg-[rgb(18_26_47_/_80%)] md:w-96">
+              <div className="mt-3 h-2 w-64 overflow-hidden rounded-full bg-[var(--bg-track)] md:w-96">
                 <motion.div
                   className="h-full rounded-full bg-gradient-to-r from-electric to-cyan-accent"
                   animate={{ width: `${progress}%` }}
@@ -89,22 +89,22 @@ export function ReportsPage() {
         <GlassCard>
           <div className="space-y-4 p-6">
             <p className="text-xs uppercase tracking-[0.18em] text-muted">{t('reports.preview')}</p>
-            <div className="relative overflow-hidden rounded-2xl border border-[rgb(148_163_184_/_16%)] bg-[rgb(11_16_32_/_75%)] shadow-inner">
+            <div className="relative overflow-hidden rounded-2xl border border-[color:var(--border-strong)] bg-[var(--bg-header-sticky)] shadow-inner">
               <motion.div
                 className="pointer-events-none absolute inset-y-0 start-0 w-[40%] bg-gradient-to-r from-[rgb(79_140_255_/_12%)] to-transparent"
                 animate={{ x: ['-20%', '120%'] }}
                 transition={{ repeat: Infinity, duration: 4.4, ease: 'linear' }}
               />
               <div className="relative z-10 space-y-4 p-6">
-                <div className="h-4 w-1/3 rounded-full bg-[rgb(148_163_184_/_18%)]" />
+                <div className="h-4 w-1/3 rounded-full bg-[color:var(--skeleton-line)]" />
                 <div className="space-y-2">
-                  <div className="h-3 w-full rounded-full bg-[rgb(148_163_184_/_12%)]" />
-                  <div className="h-3 w-5/6 rounded-full bg-[rgb(148_163_184_/_10%)]" />
-                  <div className="h-3 w-2/3 rounded-full bg-[rgb(148_163_184_/_10%)]" />
+                  <div className="h-3 w-full rounded-full bg-[color:var(--skeleton-line-soft)]" />
+                  <div className="h-3 w-5/6 rounded-full bg-[color:var(--skeleton-line-muted)]" />
+                  <div className="h-3 w-2/3 rounded-full bg-[color:var(--skeleton-line-muted)]" />
                 </div>
                 <div className="grid grid-cols-3 gap-3">
                   {[1, 2, 3].map((i) => (
-                    <div key={i} className="h-20 rounded-xl border border-[rgb(148_163_184_/_12%)] bg-[rgb(18_26_47_/_55%)]" />
+                    <div key={i} className="h-20 rounded-xl border border-[color:var(--border-soft)] bg-[var(--bg-row-soft)]" />
                   ))}
                 </div>
               </div>
@@ -117,7 +117,7 @@ export function ReportsPage() {
                     key={tpl}
                     type="button"
                     whileHover={{ y: -2 }}
-                    className="rounded-xl border border-[rgb(148_163_184_/_14%)] bg-[rgb(18_26_47_/_55%)] px-3 py-2 text-left text-sm text-muted hover:border-electric/35"
+                    className="rounded-xl border border-[color:var(--border-default)] bg-[var(--bg-row-soft)] px-3 py-2 text-left text-sm text-muted hover:border-electric/35"
                   >
                     {tpl}
                   </motion.button>

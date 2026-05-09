@@ -13,6 +13,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
+import { chartTooltipStyle } from './chartTooltip'
 
 const gpaTrend = [
   { label: 'Jan', gpa: 3.12 },
@@ -65,14 +66,6 @@ function HeatmapGrid() {
   )
 }
 
-const tooltipStyle = {
-  backgroundColor: 'rgba(18,26,47,.92)',
-  border: '1px solid rgba(148,163,184,.18)',
-  borderRadius: 12,
-  color: '#F8FAFC',
-  fontSize: 12,
-}
-
 export function GpaSparkline() {
   return (
     <div className="h-64 w-full">
@@ -84,22 +77,22 @@ export function GpaSparkline() {
               <stop offset="100%" stopColor="#00D2FF" stopOpacity={0} />
             </linearGradient>
           </defs>
-          <CartesianGrid stroke="rgba(148,163,184,.12)" vertical={false} />
+          <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
           <XAxis
             dataKey="label"
-            stroke="#94A3B8"
+            stroke="var(--color-muted)"
             tickLine={false}
             axisLine={false}
             fontSize={11}
           />
           <YAxis
             domain={[2.8, 3.6]}
-            stroke="#94A3B8"
+            stroke="var(--color-muted)"
             tickLine={false}
             axisLine={false}
             fontSize={11}
           />
-          <Tooltip contentStyle={tooltipStyle} />
+          <Tooltip contentStyle={chartTooltipStyle} />
           <Area
             type="monotone"
             dataKey="gpa"
@@ -120,16 +113,16 @@ export function InstitutionBars() {
     <div className="h-64 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={institutions}>
-          <CartesianGrid stroke="rgba(148,163,184,.12)" vertical={false} />
+          <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
           <XAxis
             dataKey="name"
-            stroke="#94A3B8"
+            stroke="var(--color-muted)"
             tickLine={false}
             axisLine={false}
             fontSize={11}
           />
           <YAxis hide />
-          <Tooltip contentStyle={tooltipStyle} cursor={{ fill: 'rgba(79,140,255,.06)' }} />
+          <Tooltip contentStyle={chartTooltipStyle} cursor={{ fill: 'rgb(79 140 255 / 0.06)' }} />
           <Bar dataKey="value" radius={[10, 10, 6, 6]} animationDuration={1200}>
             {institutions.map((_, i) => (
               <Cell
@@ -164,7 +157,7 @@ export function AcademicHealthDial({ value = 74 }: { value?: number }) {
             </linearGradient>
           </defs>
           <RadialBar
-            background={{ fill: 'rgba(148,163,184,.08)' }}
+            background={{ fill: 'var(--chart-radial-track)' }}
             dataKey="value"
             cornerRadius={12}
             animationDuration={1500}

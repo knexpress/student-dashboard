@@ -25,7 +25,7 @@ export function MotionSection({
             {title}
           </h2>
           <motion.div
-            className="flex items-center gap-2 rounded-full border border-[rgb(79_140_255_/_25%)] bg-[rgb(18_26_47_/_60%)] px-3 py-1 text-[11px] text-cyan-accent"
+            className="flex items-center gap-2 rounded-full border border-[rgb(79_140_255_/_25%)] bg-[var(--bg-row)] px-3 py-1 text-[11px] text-cyan-accent"
             animate={{
               opacity: [0.72, 1, 0.72],
               boxShadow: [

@@ -21,7 +21,7 @@ export function ParticleField({ density = 48 }: { density?: number }) {
       {specs.map((dot) => (
         <motion.span
           key={dot.id}
-          className="absolute h-1.5 w-1.5 rounded-full bg-[rgb(248_250_252_/_12%)]"
+          className="absolute h-1.5 w-1.5 rounded-full bg-[color:var(--particle-dot)]"
           style={{ left: dot.x, top: dot.y }}
           animate={{ opacity: [0.15, 0.95, 0.2], y: [-6, 8, -4], scale: [0.85, 1.2, 0.95] }}
           transition={{

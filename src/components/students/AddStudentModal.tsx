@@ -86,7 +86,7 @@ export function AddStudentModal({ open, onClose }: Props) {
           <motion.button
             type="button"
             aria-label={t('common.close')}
-            className="fixed inset-0 z-[60] bg-[rgb(5_8_18_/_58%)] backdrop-blur-md"
+            className="fixed inset-0 z-[60] bg-[color:var(--overlay-scrim)] backdrop-blur-md"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -100,10 +100,10 @@ export function AddStudentModal({ open, onClose }: Props) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-            className="fixed start-1/2 top-[6vh] z-[65] w-[min(560px,calc(100%-24px))] -translate-x-1/2 rounded-[28px] border border-[rgb(148_163_184_/_16%)] bg-[rgb(11_16_32_/_88%)] p-[1px] shadow-float backdrop-blur-2xl sm:top-[8vh]"
+            className="fixed start-1/2 top-[6vh] z-[65] w-[min(560px,calc(100%-24px))] -translate-x-1/2 rounded-[28px] border border-[color:var(--border-strong)] bg-[var(--bg-modal)] p-[1px] shadow-float backdrop-blur-2xl sm:top-[8vh]"
           >
-            <div className="max-h-[86vh] overflow-y-auto rounded-[26px] bg-gradient-to-br from-[rgb(79_140_255_/_08%)] via-[rgb(11_16_32_/_95%)] to-[rgb(0_210_255_/_06%)]">
-              <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-[rgb(148_163_184_/_10%)] bg-[rgb(11_16_32_/_75%)] px-5 py-4 backdrop-blur-xl sm:px-6">
+            <div className="max-h-[86vh] overflow-y-auto rounded-[26px] bg-gradient-to-br from-[rgb(79_140_255_/_08%)] via-[color:var(--modal-gradient-via)] to-[rgb(0_210_255_/_06%)]">
+              <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-[color:var(--border-muted)] bg-[var(--bg-header-sticky)] px-5 py-4 backdrop-blur-xl sm:px-6">
                 <div className="flex items-center gap-3">
                   <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-electric to-cyan-accent shadow-[0_14px_40px_rgba(79,140,255,.35)]">
                     <UserPlus className="h-5 w-5 text-navy-deep" />
@@ -118,7 +118,7 @@ export function AddStudentModal({ open, onClose }: Props) {
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[rgb(148_163_184_/_16%)] text-muted hover:bg-[rgb(18_26_47_/_80%)] hover:text-soft-white"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[color:var(--border-strong)] text-muted hover:bg-[var(--bg-track)] hover:text-soft-white"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -132,7 +132,7 @@ export function AddStudentModal({ open, onClose }: Props) {
                       required
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      className="w-full rounded-xl border border-[rgb(148_163_184_/_16%)] bg-[rgb(18_26_47_/_65%)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
+                      className="w-full rounded-xl border border-[color:var(--border-strong)] bg-[var(--bg-input)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
                     />
                   </label>
                   <label className="space-y-1.5 text-sm">
@@ -142,7 +142,7 @@ export function AddStudentModal({ open, onClose }: Props) {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full rounded-xl border border-[rgb(148_163_184_/_16%)] bg-[rgb(18_26_47_/_65%)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
+                      className="w-full rounded-xl border border-[color:var(--border-strong)] bg-[var(--bg-input)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
                     />
                   </label>
                 </div>
@@ -153,7 +153,7 @@ export function AddStudentModal({ open, onClose }: Props) {
                     <input
                       value={campus}
                       onChange={(e) => setCampus(e.target.value)}
-                      className="w-full rounded-xl border border-[rgb(148_163_184_/_16%)] bg-[rgb(18_26_47_/_65%)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
+                      className="w-full rounded-xl border border-[color:var(--border-strong)] bg-[var(--bg-input)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
                       placeholder=""
                     />
                   </label>
@@ -162,7 +162,7 @@ export function AddStudentModal({ open, onClose }: Props) {
                     <input
                       value={degree}
                       onChange={(e) => setDegree(e.target.value)}
-                      className="w-full rounded-xl border border-[rgb(148_163_184_/_16%)] bg-[rgb(18_26_47_/_65%)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
+                      className="w-full rounded-xl border border-[color:var(--border-strong)] bg-[var(--bg-input)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
                     />
                   </label>
                 </div>
@@ -177,7 +177,7 @@ export function AddStudentModal({ open, onClose }: Props) {
                       max={4}
                       value={gpa}
                       onChange={(e) => setGpa(e.target.value)}
-                      className="w-full rounded-xl border border-[rgb(148_163_184_/_16%)] bg-[rgb(18_26_47_/_65%)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
+                      className="w-full rounded-xl border border-[color:var(--border-strong)] bg-[var(--bg-input)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
                     />
                   </label>
                   <label className="space-y-1.5 text-sm">
@@ -187,7 +187,7 @@ export function AddStudentModal({ open, onClose }: Props) {
                       min={0}
                       value={completedHours}
                       onChange={(e) => setCompletedHours(e.target.value)}
-                      className="w-full rounded-xl border border-[rgb(148_163_184_/_16%)] bg-[rgb(18_26_47_/_65%)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
+                      className="w-full rounded-xl border border-[color:var(--border-strong)] bg-[var(--bg-input)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
                     />
                   </label>
                   <label className="space-y-1.5 text-sm">
@@ -197,7 +197,7 @@ export function AddStudentModal({ open, onClose }: Props) {
                       min={0}
                       value={remainingHours}
                       onChange={(e) => setRemainingHours(e.target.value)}
-                      className="w-full rounded-xl border border-[rgb(148_163_184_/_16%)] bg-[rgb(18_26_47_/_65%)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
+                      className="w-full rounded-xl border border-[color:var(--border-strong)] bg-[var(--bg-input)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
                     />
                   </label>
                 </div>
@@ -207,7 +207,7 @@ export function AddStudentModal({ open, onClose }: Props) {
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value as StudentStatus)}
-                    className="w-full rounded-xl border border-[rgb(148_163_184_/_16%)] bg-[rgb(18_26_47_/_65%)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
+                    className="w-full rounded-xl border border-[color:var(--border-strong)] bg-[var(--bg-input)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
                   >
                     <option value="excellent">{t('classification.excellent')}</option>
                     <option value="developing">{t('classification.developing')}</option>
@@ -221,7 +221,7 @@ export function AddStudentModal({ open, onClose }: Props) {
                     <input
                       value={sponsor}
                       onChange={(e) => setSponsor(e.target.value)}
-                      className="w-full rounded-xl border border-[rgb(148_163_184_/_16%)] bg-[rgb(18_26_47_/_65%)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
+                      className="w-full rounded-xl border border-[color:var(--border-strong)] bg-[var(--bg-input)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
                     />
                   </label>
                   <label className="space-y-1.5 text-sm">
@@ -229,7 +229,7 @@ export function AddStudentModal({ open, onClose }: Props) {
                     <input
                       value={institution}
                       onChange={(e) => setInstitution(e.target.value)}
-                      className="w-full rounded-xl border border-[rgb(148_163_184_/_16%)] bg-[rgb(18_26_47_/_65%)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
+                      className="w-full rounded-xl border border-[color:var(--border-strong)] bg-[var(--bg-input)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
                     />
                   </label>
                 </div>
@@ -240,7 +240,7 @@ export function AddStudentModal({ open, onClose }: Props) {
                     value={studyPeriod}
                     onChange={(e) => setStudyPeriod(e.target.value)}
                     placeholder="2024 — 2028"
-                    className="w-full rounded-xl border border-[rgb(148_163_184_/_16%)] bg-[rgb(18_26_47_/_65%)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
+                    className="w-full rounded-xl border border-[color:var(--border-strong)] bg-[var(--bg-input)] px-3 py-2.5 text-sm text-soft-white outline-none focus:border-electric/45"
                   />
                 </label>
 
@@ -248,7 +248,7 @@ export function AddStudentModal({ open, onClose }: Props) {
                   <button
                     type="button"
                     onClick={handleClose}
-                    className="rounded-xl border border-[rgb(148_163_184_/_18%)] px-4 py-2.5 text-xs font-semibold text-muted hover:border-electric/35 hover:text-soft-white"
+                    className="rounded-xl border border-[color:var(--border-accent)] px-4 py-2.5 text-xs font-semibold text-muted hover:border-electric/35 hover:text-soft-white"
                   >
                     {t('common.cancel')}
                   </button>

@@ -96,7 +96,7 @@ export function DashboardPage() {
                 <p className="font-display text-lg font-semibold">AI sentinel</p>
               </div>
               <motion.div
-                className="rounded-full border border-[rgb(148_163_184_/_16%)] px-3 py-1 text-xs text-cyan-accent"
+                className="rounded-full border border-[color:var(--border-strong)] px-3 py-1 text-xs text-cyan-accent"
                 animate={{ boxShadow: ['0 0 0 rgba(0,210,255,0)', '0 0 24px rgba(0,210,255,.44)', '0 0 0 rgba(0,210,255,0)'] }}
                 transition={{ repeat: Infinity, duration: 3.8 }}
               >
@@ -112,7 +112,7 @@ export function DashboardPage() {
                   <p className="text-xs text-muted">Confidence on term completion</p>
                 </div>
               </GlassCard>
-              <div className="glass-panel rounded-2xl border border-[rgb(148_163_184_/_14%)] p-4">
+              <div className="glass-panel rounded-2xl border border-[color:var(--border-default)] p-4">
                 <p className="text-xs uppercase tracking-[0.18em] text-muted">{t('dashboard.recommend')}</p>
                 <ul className="mt-3 space-y-3 text-sm text-muted">
                   <li className="flex gap-2">
@@ -191,7 +191,7 @@ export function DashboardPage() {
                   <motion.div
                     key={item.label}
                     whileHover={{ y: -4 }}
-                    className="glass-panel rounded-2xl border border-[rgb(148_163_184_/_14%)] px-3 py-4"
+                    className="glass-panel rounded-2xl border border-[color:var(--border-default)] px-3 py-4"
                   >
                     <p className="text-xl font-semibold text-soft-white">{item.value}</p>
                     <p className="text-[11px] uppercase tracking-[0.16em] text-muted">{item.label}</p>

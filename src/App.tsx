@@ -14,9 +14,11 @@ import { ProtectedOutlet } from './routes/ProtectedOutlet'
 import { AuthProvider } from './context/AuthContext'
 import { NotificationsProvider } from './context/NotificationsContext'
 import { StudentsProvider } from './context/StudentsContext'
+import { ThemeProvider } from './context/ThemeContext'
 
 export default function App() {
   return (
+    <ThemeProvider>
     <AuthProvider>
       <NotificationsProvider>
         <StudentsProvider>
@@ -42,5 +44,6 @@ export default function App() {
         </StudentsProvider>
       </NotificationsProvider>
     </AuthProvider>
+    </ThemeProvider>
   )
 }

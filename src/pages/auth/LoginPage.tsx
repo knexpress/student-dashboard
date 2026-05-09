@@ -1,16 +1,18 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Cpu, Eye, EyeOff, Fingerprint, Languages, Shield } from 'lucide-react'
+import { Cpu, Eye, EyeOff, Fingerprint, Languages, Moon, Shield, Sun } from 'lucide-react'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
+import { useTheme } from '../../context/ThemeContext'
 import { ParticleField } from '../../components/ui/ParticleField'
 import { STORAGE_LANG } from '../../i18n'
 
 export function LoginPage() {
   const { t, i18n } = useTranslation()
   const { login } = useAuth()
+  const { theme, toggleTheme } = useTheme()
   const navigate = useNavigate()
 
   const [email, setEmail] = useState('operations@smes.edu')
@@ -62,9 +64,9 @@ export function LoginPage() {
         initial={{ opacity: 0, y: 32, rotateX: 8 }}
         animate={{ opacity: 1, y: 0, rotateX: 0 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 mx-auto grid w-[min(1100px,100%)] gap-12 rounded-[32px] border border-[rgb(148_163_184_/_14%)] bg-[rgb(11_16_32_/_60%)] p-6 backdrop-blur-3xl lg:grid-cols-[1.08fr_.92fr]"
+        className="relative z-10 mx-auto grid w-[min(1100px,100%)] gap-12 rounded-[32px] border border-[color:var(--border-default)] bg-[var(--bg-login-shell)] p-6 backdrop-blur-3xl lg:grid-cols-[1.08fr_.92fr]"
       >
-        <div className="relative overflow-hidden rounded-3xl border border-[rgb(148_163_184_/_12%)] bg-gradient-to-br from-[rgb(79_140_255_/_12%)] via-[rgb(18_26_47_/_80%)] to-[rgb(0_210_255_/_10%)] p-8 lg:p-10">
+        <div className="relative overflow-hidden rounded-3xl border border-[color:var(--border-soft)] bg-gradient-to-br from-[rgb(79_140_255_/_12%)] via-[color:var(--login-gradient-via)] to-[rgb(0_210_255_/_10%)] p-8 lg:p-10">
           <motion.div
             className="pointer-events-none absolute inset-0 rounded-3xl"
             style={{
@@ -107,7 +109,7 @@ export function LoginPage() {
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.15 + idx * 0.05 }}
-                      className="rounded-full border border-[rgb(79_140_255_/_30%)] bg-[rgb(11_16_32_/_60%)] px-3 py-1 text-[11px] text-soft-white shadow-inner flex items-center gap-2"
+                      className="rounded-full border border-[rgb(79_140_255_/_30%)] bg-[var(--bg-login-shell)] px-3 py-1 text-[11px] text-soft-white shadow-inner flex items-center gap-2"
                     >
                       <Shield className="h-3.5 w-3.5 text-cyan-accent" />
                       {label}
@@ -116,19 +118,31 @@ export function LoginPage() {
                 )}
               </motion.div>
             </div>
-            <motion.button
-              type="button"
-              onClick={swapLang}
-              whileHover={{ y: -1 }}
-              className="inline-flex items-center gap-2 rounded-2xl border border-[rgb(148_163_184_/_18%)] bg-[rgb(11_16_32_/_70%)] px-3 py-2 text-xs font-semibold text-soft-white"
-            >
-              <Languages className="h-4 w-4 text-electric" />
-              {t('auth.language')}
-            </motion.button>
+            <div className="flex flex-wrap items-center gap-2">
+              <motion.button
+                type="button"
+                onClick={toggleTheme}
+                whileHover={{ y: -1 }}
+                aria-label={theme === 'dark' ? t('theme.switchLight') : t('theme.switchDark')}
+                className="inline-flex items-center gap-2 rounded-2xl border border-[color:var(--border-accent)] bg-[var(--bg-card-solid)] px-3 py-2 text-xs font-semibold text-soft-white"
+              >
+                {theme === 'dark' ? <Sun className="h-4 w-4 text-amber" /> : <Moon className="h-4 w-4 text-electric" />}
+                {theme === 'dark' ? t('theme.light') : t('theme.dark')}
+              </motion.button>
+              <motion.button
+                type="button"
+                onClick={swapLang}
+                whileHover={{ y: -1 }}
+                className="inline-flex items-center gap-2 rounded-2xl border border-[color:var(--border-accent)] bg-[var(--bg-card-solid)] px-3 py-2 text-xs font-semibold text-soft-white"
+              >
+                <Languages className="h-4 w-4 text-electric" />
+                {t('auth.language')}
+              </motion.button>
+            </div>
           </div>
 
           <div className="mt-10 grid gap-4 md:grid-cols-2">
-            <div className="glass-panel rounded-2xl border border-[rgb(148_163_184_/_16%)] p-4">
+            <div className="glass-panel rounded-2xl border border-[color:var(--border-strong)] p-4">
               <p className="text-xs uppercase tracking-[0.24em] text-muted">
                 {t('common.biometricPulse')}
               </p>
@@ -143,7 +157,7 @@ export function LoginPage() {
                 <p className="text-sm text-muted">{t('auth.biometricHint')}</p>
               </div>
             </div>
-            <div className="glass-panel overflow-hidden rounded-2xl border border-[rgb(148_163_184_/_16%)] p-0">
+            <div className="glass-panel overflow-hidden rounded-2xl border border-[color:var(--border-strong)] p-0">
               <div className="relative h-full min-h-[140px]">
                 <motion.div
                   className="absolute inset-x-10 top-0 h-32 bg-gradient-to-b from-[rgb(79_140_255_/_45%)] to-transparent opacity-70"
@@ -152,7 +166,7 @@ export function LoginPage() {
                 />
                 <div className="relative z-10 space-y-2 p-4">
                   <p className="text-xs uppercase tracking-[0.24em] text-muted">Live graph</p>
-                  <div className="h-24 rounded-xl border border-[rgb(148_163_184_/_12%)] bg-[rgb(11_16_32_/_70%)] p-3">
+                  <div className="h-24 rounded-xl border border-[color:var(--border-soft)] bg-[var(--bg-card-solid)] p-3">
                     <svg viewBox="0 0 240 80" className="h-full w-full">
                       <defs>
                         <linearGradient id="loginStroke" x1="0" y1="0" x2="1" y2="0">
@@ -179,7 +193,7 @@ export function LoginPage() {
 
         <motion.form
           onSubmit={handleSubmit}
-          className="relative space-y-6 rounded-3xl border border-[rgb(148_163_184_/_14%)] bg-[rgb(11_16_32_/_55%)] p-8 shadow-float backdrop-blur-2xl"
+          className="relative space-y-6 rounded-3xl border border-[color:var(--border-default)] bg-[var(--bg-card-soft)] p-8 shadow-float backdrop-blur-2xl"
         >
           <AnimatePresence>
             {busy ? (
@@ -188,7 +202,7 @@ export function LoginPage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 rounded-3xl bg-[rgb(11_16_32_/_70%)] backdrop-blur-xl"
+                className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 rounded-3xl bg-[var(--bg-card-solid)] backdrop-blur-xl"
               >
                 <motion.div
                   className="h-12 w-12 rounded-full border-2 border-electric/30 border-t-electric"
@@ -209,7 +223,7 @@ export function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               whileFocus={{ scale: 1.01 }}
-              className="w-full rounded-2xl border border-[rgb(148_163_184_/_16%)] bg-[rgb(18_26_47_/_70%)] px-4 py-3 text-sm text-soft-white outline-none ring-0 transition focus:border-electric/50"
+              className="w-full rounded-2xl border border-[color:var(--border-strong)] bg-[var(--bg-input-alt)] px-4 py-3 text-sm text-soft-white outline-none ring-0 transition focus:border-electric/50"
               required
             />
           </div>
@@ -225,14 +239,14 @@ export function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 whileFocus={{ scale: 1.01 }}
-                className="w-full rounded-2xl border border-[rgb(148_163_184_/_16%)] bg-[rgb(18_26_47_/_70%)] px-4 py-3 pe-12 text-sm text-soft-white outline-none transition focus:border-electric/50"
+                className="w-full rounded-2xl border border-[color:var(--border-strong)] bg-[var(--bg-input-alt)] px-4 py-3 pe-12 text-sm text-soft-white outline-none transition focus:border-electric/50"
                 placeholder="••••••••"
               />
               <button
                 type="button"
                 aria-label={showPw ? 'Hide password' : 'Show password'}
                 onClick={() => setShowPw((v) => !v)}
-                className="absolute end-3 top-1/2 inline-flex -translate-y-1/2 items-center justify-center rounded-lg border border-transparent p-2 text-muted transition hover:border-[rgb(148_163_184_/_20%)] hover:text-soft-white"
+                className="absolute end-3 top-1/2 inline-flex -translate-y-1/2 items-center justify-center rounded-lg border border-transparent p-2 text-muted transition hover:border-[color:var(--border-hover)] hover:text-soft-white"
               >
                 <motion.span key={showPw ? 'eye' : 'eyeoff'} initial={{ rotate: -10, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }}>
                   {showPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -246,10 +260,10 @@ export function LoginPage() {
             role="switch"
             aria-checked={remember}
             onClick={() => setRemember((v) => !v)}
-            className="flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-transparent p-2 text-start text-sm text-muted transition hover:border-[rgb(148_163_184_/_12%)] hover:bg-[rgb(18_26_47_/_40%)]"
+            className="flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-transparent p-2 text-start text-sm text-muted transition hover:border-[color:var(--border-soft)] hover:bg-[var(--bg-hover-subtle)]"
           >
             <span
-              className={`relative inline-flex h-7 w-12 items-center rounded-full border px-1 transition-colors ${remember ? 'border-electric/50 bg-[rgb(79_140_255_/_12%)]' : 'border-[rgb(148_163_184_/_22%)] bg-[rgb(11_16_32_/_90%)'}`}
+              className={`relative inline-flex h-7 w-12 items-center rounded-full border px-1 transition-colors ${remember ? 'border-electric/50 bg-[rgb(79_140_255_/_12%)]' : 'border-[color:var(--border-strong)] bg-[var(--bg-toggle)]'}`}
             >
               <motion.span
                 layout

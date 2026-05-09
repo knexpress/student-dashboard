@@ -53,8 +53,8 @@ export function StudentListPage() {
       </MotionSection>
 
       <GlassCard>
-        <div className="flex flex-col gap-4 border-b border-[rgb(148_163_184_/_10%)] p-5 md:flex-row md:items-center md:justify-between">
-          <div className="relative flex min-w-0 flex-1 items-center gap-2 rounded-2xl border border-[rgb(148_163_184_/_14%)] bg-[rgb(18_26_47_/_55%)] px-3 py-2.5">
+        <div className="flex flex-col gap-4 border-b border-[color:var(--border-muted)] p-5 md:flex-row md:items-center md:justify-between">
+          <div className="relative flex min-w-0 flex-1 items-center gap-2 rounded-2xl border border-[color:var(--border-default)] bg-[var(--bg-row-soft)] px-3 py-2.5">
             <Search className="h-4 w-4 shrink-0 text-muted" />
             <input
               value={query}
@@ -84,7 +84,7 @@ export function StudentListPage() {
               {t('students.addStudent')}
             </motion.button>
           </div>
-        : <ul className="divide-y divide-[rgb(148_163_184_/_08%)]">
+        : <ul className="divide-y divide-[color:var(--border-faint)]">
             {filtered.map((s, idx) => (
               <motion.li
                 key={s.id}
@@ -94,7 +94,7 @@ export function StudentListPage() {
               >
                 <Link
                   to={`/students/${s.id}`}
-                  className="group flex flex-col gap-4 p-5 transition-colors hover:bg-[rgb(79_140_255_/_05%)] sm:flex-row sm:items-center sm:justify-between"
+                  className="group flex flex-col gap-4 p-5 transition-colors hover:bg-[color:var(--list-row-hover)] sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="flex min-w-0 flex-1 items-start gap-4">
                     <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[rgb(79_140_255_/_25%)] bg-gradient-to-br from-electric/20 to-cyan-accent/10 font-display text-lg font-bold text-soft-white shadow-inner">
@@ -130,7 +130,7 @@ export function StudentListPage() {
                       <p className="text-xs uppercase tracking-[0.14em] text-muted">{t('student.gpa')}</p>
                       <p className="font-display text-xl font-semibold text-soft-white">{s.gpa.toFixed(2)}</p>
                     </div>
-                    <span className="inline-flex items-center gap-1 rounded-xl border border-[rgb(148_163_184_/_16%)] px-3 py-1.5 text-xs font-semibold text-electric transition group-hover:border-electric/40">
+                    <span className="inline-flex items-center gap-1 rounded-xl border border-[color:var(--border-strong)] px-3 py-1.5 text-xs font-semibold text-electric transition group-hover:border-electric/40">
                       {t('students.openProfile')}
                       <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 rtl:rotate-180 group-hover:rtl:-translate-x-0.5" />
                     </span>

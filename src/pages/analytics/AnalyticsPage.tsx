@@ -19,6 +19,7 @@ import {
   InstitutionBars,
   RiskHeatmap,
 } from '../../components/charts/ExecutiveCharts'
+import { chartTooltipStyle } from '../../components/charts/chartTooltip'
 import { GlassCard } from '../../components/ui/GlassCard'
 import { MotionSection } from '../../components/ui/MotionSection'
 
@@ -60,17 +61,12 @@ export function AnalyticsPage() {
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={riskBars}>
-                  <CartesianGrid stroke="rgba(148,163,184,.12)" vertical={false} />
-                  <XAxis dataKey="tier" stroke="#94A3B8" tickLine={false} axisLine={false} />
-                  <YAxis stroke="#94A3B8" tickLine={false} axisLine={false} />
+                  <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
+                  <XAxis dataKey="tier" stroke="var(--color-muted)" tickLine={false} axisLine={false} />
+                  <YAxis stroke="var(--color-muted)" tickLine={false} axisLine={false} />
                   <Tooltip
-                    cursor={{ fill: 'rgba(79,140,255,.08)' }}
-                    contentStyle={{
-                      backgroundColor: 'rgba(18,26,47,.94)',
-                      border: '1px solid rgba(148,163,184,.15)',
-                      borderRadius: 12,
-                      color: '#F8FAFC',
-                    }}
+                    cursor={{ fill: 'rgb(79 140 255 / 0.08)' }}
+                    contentStyle={chartTooltipStyle}
                   />
                   <Bar dataKey="pct" fill="#FFB547" radius={[10, 10, 6, 6]} animationDuration={1200} />
                 </BarChart>
@@ -102,19 +98,11 @@ export function AnalyticsPage() {
             <div className="h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <ScatterChart>
-                  <CartesianGrid stroke="rgba(148,163,184,.12)" />
-                  <XAxis type="number" dataKey="x" name="North" stroke="#94A3B8" />
-                  <YAxis type="number" dataKey="y" name="East" stroke="#94A3B8" />
+                  <CartesianGrid stroke="var(--chart-grid)" />
+                  <XAxis type="number" dataKey="x" name="North" stroke="var(--color-muted)" />
+                  <YAxis type="number" dataKey="y" name="East" stroke="var(--color-muted)" />
                   <ZAxis type="number" dataKey="z" range={[120, 400]} />
-                  <Tooltip
-                    cursor={{ strokeDasharray: '3 3' }}
-                    contentStyle={{
-                      backgroundColor: 'rgba(18,26,47,.94)',
-                      border: '1px solid rgba(148,163,184,.15)',
-                      borderRadius: 12,
-                      color: '#F8FAFC',
-                    }}
-                  />
+                  <Tooltip cursor={{ strokeDasharray: '3 3' }} contentStyle={chartTooltipStyle} />
                   <Scatter name="Campuses" data={scatter} fill="#4F8CFF" isAnimationActive animationDuration={1600} />
                 </ScatterChart>
               </ResponsiveContainer>
@@ -140,7 +128,7 @@ export function AnalyticsPage() {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: i * 0.05 }}
-                    className="rounded-full border border-[rgb(148_163_184_/_16%)] bg-[rgb(18_26_47_/_60%)] px-3 py-1 text-xs text-muted"
+                    className="rounded-full border border-[color:var(--border-strong)] bg-[var(--bg-row)] px-3 py-1 text-xs text-muted"
                   >
                     {chip}
                   </motion.span>

@@ -49,7 +49,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
           <button
             type="button"
-            className="absolute inset-y-0 -end-[100vw] w-screen bg-[rgb(5_8_18_/_55%)] backdrop-blur-sm"
+            className="absolute inset-y-0 -end-[100vw] w-screen bg-[color:var(--overlay-scrim-soft)] backdrop-blur-sm"
             aria-label="Close navigation"
             onClick={() => setMobileNav(false)}
           />
@@ -57,11 +57,11 @@ export function AppShell({ children }: { children: ReactNode }) {
       ) : null}
 
       <div className="relative flex min-h-screen flex-1 flex-col overflow-hidden">
-        <div className="flex items-center gap-3 border-b border-[rgb(148_163_184_/_10%)] px-4 py-3 lg:hidden">
+        <div className="flex items-center gap-3 border-b border-[color:var(--border-muted)] px-4 py-3 lg:hidden">
           <button
             type="button"
             onClick={() => setMobileNav(true)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[rgb(148_163_184_/_14%)]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[color:var(--border-default)]"
             aria-label="Open navigation"
           >
             <Menu className="h-5 w-5" />

@@ -39,7 +39,7 @@ export function Sidebar({
   return (
     <motion.aside
       layout
-      className="relative z-20 flex h-full flex-col border-e border-[rgb(148_163_184_/_12%)] bg-[rgb(11_16_32_/_78%)] backdrop-blur-2xl"
+      className="relative z-20 flex h-full flex-col border-e border-[color:var(--border-soft)] bg-[var(--bg-shell)] backdrop-blur-2xl"
       animate={{ width: collapsed ? 88 : 280 }}
       transition={{ type: 'spring', stiffness: 260, damping: 34 }}
     >
@@ -78,7 +78,7 @@ export function Sidebar({
         <button
           type="button"
           onClick={onToggle}
-          className="hidden h-9 w-9 items-center justify-center rounded-xl border border-[rgb(148_163_184_/_16%)] text-muted transition hover:border-electric/40 hover:text-soft-white lg:inline-flex"
+          className="hidden h-9 w-9 items-center justify-center rounded-xl border border-[color:var(--border-strong)] text-muted transition hover:border-electric/40 hover:text-soft-white lg:inline-flex"
           aria-label="Toggle navigation"
         >
           <motion.span
@@ -103,7 +103,7 @@ export function Sidebar({
                   'group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-all',
                   isActive
                     ? 'bg-gradient-to-r from-[rgb(79_140_255_/_18%)] to-[rgb(0_210_255_/_10%)] text-soft-white shadow-[0_12px_40px_rgba(79,140,255,.18)]'
-                    : 'text-muted hover:bg-[rgb(18_26_47_/_75%)] hover:text-soft-white',
+                    : 'text-muted hover:bg-[var(--bg-sidebar-hover)] hover:text-soft-white',
                 ].join(' ')
               }
             >
@@ -116,7 +116,7 @@ export function Sidebar({
                       transition={{ type: 'spring', stiffness: 320, damping: 34 }}
                     />
                   ) : null}
-                  <span className="relative z-10 flex h-9 w-9 items-center justify-center rounded-lg border border-[rgb(148_163_184_/_12%)] bg-[rgb(11_16_32_/_65%)] text-electric shadow-inner group-hover:border-electric/40">
+                  <span className="relative z-10 flex h-9 w-9 items-center justify-center rounded-lg border border-[color:var(--border-soft)] bg-[var(--bg-sidebar-icon)] text-electric shadow-inner group-hover:border-electric/40">
                     <Icon className="h-4 w-4" />
                   </span>
                   <AnimatePresence initial={false}>
@@ -139,8 +139,8 @@ export function Sidebar({
         })}
       </nav>
 
-      <div className="border-t border-[rgb(148_163_184_/_10%)] px-4 py-4">
-        <div className="glass-panel rounded-2xl border border-[rgb(148_163_184_/_14%)] p-3 text-xs text-muted">
+      <div className="border-t border-[color:var(--border-muted)] px-4 py-4">
+        <div className="glass-panel rounded-2xl border border-[color:var(--border-default)] p-3 text-xs text-muted">
           <p className="font-semibold text-soft-white">Edge node</p>
           <p className="mt-1 leading-relaxed">
             TLS + session rotation · predictive cache warm

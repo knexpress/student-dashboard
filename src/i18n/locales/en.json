@@ -141,6 +141,13 @@
     "audit": "Security audit ribbon",
     "activity": "Activity timeline"
   },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "description": "Choose a calm light workspace or the default cinematic dark.",
+    "switchLight": "Switch to light mode",
+    "switchDark": "Switch to dark mode"
+  },
   "settings": {
     "title": "System console",
     "subtitle": "Reliability surfaces and localized experience.",

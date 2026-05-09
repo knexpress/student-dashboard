@@ -12,6 +12,7 @@ import {
   YAxis,
 } from 'recharts'
 import { AcademicHealthDial } from '../../components/charts/ExecutiveCharts'
+import { chartTooltipStyle } from '../../components/charts/chartTooltip'
 import { GlassCard } from '../../components/ui/GlassCard'
 import { MotionSection } from '../../components/ui/MotionSection'
 
@@ -82,7 +83,7 @@ export function ClassificationPage() {
                 <motion.div
                   key={card.key}
                   whileHover={{ y: -4 }}
-                  className={`rounded-2xl border border-[rgb(148_163_184_/_14%)] bg-gradient-to-br ${card.color} p-4`}
+                  className={`rounded-2xl border border-[color:var(--border-default)] bg-gradient-to-br ${card.color} p-4`}
                 >
                   <p className="text-xs uppercase tracking-[0.18em] text-muted">
                     {t(`classification.${card.key}`)}
@@ -92,12 +93,12 @@ export function ClassificationPage() {
                 </motion.div>
               ))}
             </div>
-            <div className="glass-panel rounded-2xl border border-[rgb(148_163_184_/_14%)] p-5">
+            <div className="glass-panel rounded-2xl border border-[color:var(--border-default)] p-5">
               <div className="flex items-center justify-between">
                 <p className="text-xs uppercase tracking-[0.18em] text-muted">{t('classification.meter')}</p>
                 <Gauge className="h-5 w-5 text-amber" />
               </div>
-              <div className="mt-4 h-3 overflow-hidden rounded-full bg-[rgb(18_26_47_/_80%)]">
+              <div className="mt-4 h-3 overflow-hidden rounded-full bg-[var(--bg-track)]">
                 <motion.div
                   className="h-full rounded-full bg-gradient-to-r from-electric via-cyan-accent to-emerald"
                   animate={{ width: `${risk}%` }}
@@ -113,22 +114,15 @@ export function ClassificationPage() {
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={trajectory}>
-                  <CartesianGrid stroke="rgba(148,163,184,.12)" vertical={false} />
+                  <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
                   <XAxis dataKey="x" hide />
-                  <YAxis stroke="#94A3B8" tickLine={false} axisLine={false} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: 'rgba(18,26,47,.95)',
-                      border: '1px solid rgba(148,163,184,.15)',
-                      borderRadius: 12,
-                      color: '#F8FAFC',
-                    }}
-                  />
+                  <YAxis stroke="var(--color-muted)" tickLine={false} axisLine={false} />
+                  <Tooltip contentStyle={chartTooltipStyle} />
                   <Area type="monotone" dataKey="y" stroke="#4F8CFF" fill="rgba(79,140,255,.18)" animationDuration={1200} />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
-            <div className="rounded-2xl border border-[rgb(148_163_184_/_12%)] bg-[rgb(11_16_32_/_70%)] p-4 text-sm text-muted">
+            <div className="rounded-2xl border border-[color:var(--border-soft)] bg-[var(--bg-card-solid)] p-4 text-sm text-muted">
               <div className="flex items-center gap-2 text-soft-white">
                 <Sparkles className="h-4 w-4 text-cyan-accent" />
                 {t('classification.recommendEngine')}
@@ -137,7 +131,7 @@ export function ClassificationPage() {
                 Apply guided coaching path B for cluster C-12. Escalate if two consecutive signals dip below guardrail.
               </p>
             </div>
-            <div className="rounded-2xl border border-[rgb(148_163_184_/_12%)] p-3">
+            <div className="rounded-2xl border border-[color:var(--border-soft)] p-3">
               <AcademicHealthDial value={82} />
             </div>
           </div>
